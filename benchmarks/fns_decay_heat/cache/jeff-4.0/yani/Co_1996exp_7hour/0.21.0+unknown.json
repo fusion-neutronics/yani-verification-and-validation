@@ -1,0 +1,64 @@
+{
+ "schema": 1,
+ "library": "jeff-4.0",
+ "code": "yani",
+ "item": "Co/1996exp_7hour",
+ "code_identity": {
+  "name": "yani",
+  "version": "0.21.0",
+  "commit": null,
+  "dirty": null,
+  "binary_sha": null,
+  "backend": null,
+  "build_id": "0.21.0+unknown"
+ },
+ "settings": {
+  "combination": "jeff-4.0"
+ },
+ "settings_hash": "e1e23ccb2ddc0ba7",
+ "run": {
+  "date": null,
+  "host": null,
+  "elapsed_seconds": 6.483626127243042
+ },
+ "results": {
+  "time_unit": "days",
+  "times": [
+   0.63,
+   1.31,
+   2.89,
+   6.86,
+   12.85,
+   23.84,
+   49.7,
+   99.89,
+   200.11,
+   402.95
+  ],
+  "heat_uW_per_g": [
+   0.060901841148043895,
+   0.042096048303181845,
+   0.041176660894526464,
+   0.03950315033437999,
+   0.037109755300435816,
+   0.033099464072153466,
+   0.025327589097795797,
+   0.015145108352712853,
+   0.00551022634103691,
+   0.0007415720141154481
+  ],
+  "leaders": [
+   "Co58",
+   "Fe59",
+   "Mn56"
+  ],
+  "data_releases": {
+   "jeff-4.0": {
+    "format_version": 2,
+    "manifest_sha256": "9375667a52f762b11fd91b285b0891750a569411bfcfae7bde45790eb521b183",
+    "offline": false,
+    "release": "2026-10-12.1"
+   }
+  }
+ }
+}

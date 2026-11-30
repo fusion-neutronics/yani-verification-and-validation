@@ -1,0 +1,2 @@
+# The project the `vv` commands use in this repository.
+project = "yani_verify.project:PROJECT"

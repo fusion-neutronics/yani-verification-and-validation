@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>yani verification and validation</title>
+<link rel="stylesheet" href="vv.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<main>
+<!-- vv:header -->
+<h1>Results</h1>
+<p class="run-line" id="run-line" hidden></p>
+
+<details class="callout">
+  <summary>How to read this page</summary>
+  <div class="body">
+    <p>Every row is one benchmark case solved by yani on one nuclear-data
+    combination, from the newest published run. It is compared with the
+    measurement and, where the IAEA CoNDERC archive publishes one, with
+    FISPACT-II's calculation on the same data.</p>
+    <h4>Distance, not a grade</h4>
+    <p>A distance is the mean |ln(C/R)| over the points where yani's value C
+    and the reference R are both positive, shown as a percentage. Neither
+    reference is taken to be right: the measurement has its own uncertainty,
+    and FISPACT-II is another code. So there are no pass or fail bands. What
+    matters is that a new yani release does not move further from either; when
+    it does, the move has to be explained, either as a regression or as a sign
+    that the reference is wrong there.</p>
+    <h4>Moved</h4>
+    <p>Beside each distance, the change since the run before (▲ further, ▼
+    closer), shown when it is more than 0.1 percentage point, the release
+    check's tolerance.</p>
+  </div>
+</details>
+
+<div id="app" hidden></div>
+<div class="card empty" id="no-run" hidden>No run has been published yet.</div>
+<div class="load-error" id="load-error" hidden></div>
+<footer id="foot"></footer>
+</main>
+
+<script src="vv.js"></script>
+<script>
+"use strict";
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var el = vv.el;
+  var TOLERANCE = 1e-3;   /* the release check's: 0.1 percentage point of distance */
+
+  function pct(d) { return d === null || d === undefined ? "n/a" : vv.fmtPct(100 * d); }
+
+  function boot(idx) {
+    var M = idx.models, R = idx.references, code = idx.code;
+    var refs = Object.keys(R);
+    var hasPrevious = !!idx.previous_run;
+
+    $("foot").textContent = "Index generated " + new Date(idx.generated_unix * 1000).toUTCString()
+      + " · schema v" + idx.schema_version;
+    if (!idx.run) { $("no-run").hidden = false; return; }
+    vv.runLine($("run-line"), idx.run, idx.previous_run);
+
+    function change(r, ref) {
+      var now = r.distances[ref], was = r.previous && r.previous.distances[ref];
+      return (typeof now === "number" && typeof was === "number") ? now - was : null;
+    }
+    function worstChange(r) {
+      var w = null;
+      refs.forEach(function (ref) {
+        var c = change(r, ref);
+        if (c !== null && (w === null || c > w)) w = c;
+      });
+      return w;
+    }
+    function distanceCell(ref) {
+      return function (td, r) {
+        var d = r.distances[ref];
+        td.className = "num";
+        td.appendChild(el("span", "dist" + (d === undefined ? " dim" : ""), d === undefined ? "none" : pct(d)));
+        var c = change(r, ref);
+        if (c !== null && Math.abs(c) > TOLERANCE) {
+          var worse = c > 0;
+          var m = el("span", "moved " + (worse ? "worse" : "better"),
+                     (worse ? "▲ " : "▼ ") + vv.fmtPct(100 * Math.abs(c)));
+          m.title = (worse ? "further from " : "closer to ") + R[ref] + " than in " + idx.previous_run.tag
+            + " (" + pct(r.previous.distances[ref]) + ")";
+          td.appendChild(m);
+        }
+      };
+    }
+
+    var columns = [
+      { key: "model", label: "Benchmark", sortable: true, value: function (r) { return M[r.model].label; } },
+      { key: "library", label: "Data", sortable: true, value: function (r) { return r.library; } },
+      { key: "group", label: "Foil / spectrum / system", sortable: true, value: function (r) { return r.group; } },
+      { key: "case", label: "Case", sortable: true, cls: "item-cell", value: function (r) { return r.case; } }
+    ];
+    refs.forEach(function (ref) {
+      columns.push({ key: "d-" + ref, label: "vs " + R[ref], sortable: true, firstDir: -1,
+                     sortValue: function (r) { return r.distances[ref]; }, render: distanceCell(ref) });
+    });
+    if (hasPrevious) {
+      columns.push({ key: "moved", label: "Largest move", sortable: true, firstDir: -1, sortValue: worstChange,
+                     render: function (td, r) {
+                       var w = worstChange(r);
+                       td.className = "num" + (w === null ? " dim" : "");
+                       td.textContent = w === null ? "n/a" : (w > 0 ? "+" : "") + (100 * w).toFixed(2) + " pt";
+                     } });
+    }
+
+    var toggles = [{ key: "fispact", label: "Has " + R["fispact-ii"], test: function (r) {
+      return r.distances["fispact-ii"] !== undefined; } }];
+    if (hasPrevious) {
+      toggles.push({ key: "moved", label: "Moved further", test: function (r) {
+        var w = worstChange(r); return w !== null && w > TOLERANCE; } });
+    }
+
+    function median(values) {
+      var v = values.filter(function (x) { return typeof x === "number"; }).sort(function (a, b) { return a - b; });
+      return vv.quantile(v, 0.5);
+    }
+    function summary(recs, node) {
+      var tiles = el("div", "tiles");
+      tiles.appendChild(vv.tile("Benchmark cases", vv.fmtInt(recs.length),
+        Object.keys(M).filter(function (m) { return recs.some(function (r) { return r.model === m; }); }).length + " benchmarks"));
+      refs.forEach(function (ref) {
+        var ds = recs.map(function (r) { return r.distances[ref]; });
+        var n = ds.filter(function (d) { return typeof d === "number"; }).length;
+        tiles.appendChild(vv.tile("Median distance from " + (ref === "measurement" ? "the measurement" : R[ref]),
+          pct(median(ds)), n + " cases compared"));
+      });
+      if (hasPrevious) {
+        var further = recs.filter(function (r) { var w = worstChange(r); return w !== null && w > TOLERANCE; }).length;
+        tiles.appendChild(vv.tile("Moved further", vv.fmtInt(further), "than in " + idx.previous_run.tag));
+      }
+      node.appendChild(tiles);
+    }
+
+    function timeAxis(m, record) {
+      var unit = m.time_unit || (record && record[m.time_unit_key]) || "";
+      return "Cooling time" + (unit ? " (" + unit + ")" : "");
+    }
+    var LINE = { measurement: { color: vv.isDark() ? "#c3c2b7" : "#52514e" }, "fispact-ii": { color: "#2a78d6" } };
+    LINE[code] = { color: "#e34948" };
+
+    function curveDetail(box, m, loaded) {
+      var traces = [], ratios = [];
+      var meas = loaded.measurement && loaded.measurement.results;
+      Object.keys(loaded).forEach(function (label) {
+        var res = loaded[label].results;
+        var x = res[m.time], y = res[m.value];
+        if (!x || !y) return;
+        var name = label === code ? code : R[label] || label;
+        var t = { x: x, y: y, name: name, type: "scatter" };
+        if (label === "measurement") {
+          t.mode = "markers";
+          t.marker = { color: LINE.measurement.color, size: 6 };
+          if (res[m.sigma]) t.error_y = { type: "data", array: res[m.sigma], visible: true, thickness: 1 };
+        } else {
+          t.mode = "lines+markers";
+          t.marker = { size: 4 };
+          t.line = { color: (LINE[label] || {}).color, width: 2, dash: label === code ? "solid" : "dash" };
+        }
+        traces.push(t);
+        if (label !== "measurement" && meas) {
+          ratios.push({ x: x, y: y.map(function (v, i) {
+            var e = meas[m.value][i]; return (v > 0 && e > 0) ? v / e : null; }),
+            name: name + " / measurement", type: "scatter", mode: "lines+markers", xaxis: "x", yaxis: "y2",
+            marker: { size: 4 }, line: { color: (LINE[label] || {}).color, width: 1.5, dash: label === code ? "solid" : "dash" },
+            showlegend: false });
+        }
+      });
+      var panel = el("div", "panel");
+      panel.appendChild(el("h3", null, m.quantity + " (" + m.unit + ")"));
+      var div = el("div", "plot-div");
+      panel.appendChild(div);
+      if (m.note) panel.appendChild(el("p", "note", m.note));
+      box.appendChild(panel);
+      var anyRecord = loaded[code] ? loaded[code].results : null;
+      return vv.ensurePlotly().then(function () {
+        /* one time axis, under the C/E panel, shared by both */
+        var xaxis = vv.axisDefaults({ type: "log", anchor: "y2", title: { text: timeAxis(m, anyRecord) } });
+        var layout = vv.plotlyLayout({
+          height: 560,
+          margin: { l: 60, r: 16, t: 34, b: 60 },
+          legend: { orientation: "h", y: 1.08 },
+          xaxis: xaxis,
+          yaxis: vv.axisDefaults({ type: "log", title: { text: m.unit }, domain: [0.36, 1] }),
+          yaxis2: vv.axisDefaults({ type: "log", title: { text: "C/E" }, domain: [0, 0.28] })
+        });
+        window.Plotly.newPlot(div, traces.concat(ratios), layout, { responsive: true, displaylogo: false });
+      });
+    }
+
+    function scalarDetail(box, m, loaded) {
+      var meas = loaded.measurement && loaded.measurement.results;
+      var e = meas ? meas[m.value] : null;
+      var rows = [];
+      ["measurement", "fispact-ii", code].forEach(function (label) {
+        if (!loaded[label]) return;
+        var res = loaded[label].results;
+        var v = res[m.value];
+        var s = res[m.sigma];
+        rows.push([label === code ? code : R[label] || label,
+                   vv.fmtNum(v) + (typeof s === "number" ? " ± " + vv.fmtNum(s, 2) : ""),
+                   (label !== "measurement" && typeof e === "number" && e > 0 && typeof v === "number")
+                     ? vv.fmtNum(v / e, 4) : ""]);
+      });
+      var panel = el("div", "panel");
+      panel.appendChild(el("h3", null, m.quantity + " (" + m.unit + ")"));
+      panel.appendChild(vv.domTable(["", m.quantity, "C/E"], rows, 1));
+      box.appendChild(panel);
+      return Promise.resolve();
+    }
+
+    function detail(box, r) {
+      var m = M[r.model];
+      var links = el("p", "links");
+      var a = el("a", null, "About the " + m.label + " benchmark");
+      a.href = m.page;
+      links.appendChild(a);
+      box.appendChild(links);
+      var line = el("div", "refs");
+      if (r.build) line.appendChild(el("span", null, code + " " + r.build));
+      refs.forEach(function (ref) {
+        if (r.distances[ref] === undefined) return;
+        var s = el("span", null, "from " + R[ref] + " ");
+        s.appendChild(el("strong", null, pct(r.distances[ref])));
+        if (r.previous && r.previous.distances[ref] !== undefined) {
+          s.appendChild(document.createTextNode(" (was " + pct(r.previous.distances[ref]) + " in " + idx.previous_run.tag + ")"));
+        }
+        line.appendChild(s);
+      });
+      box.appendChild(line);
+      var labels = Object.keys(r.files);
+      var status = el("p", "note", "Loading records...");
+      box.appendChild(status);
+      Promise.all(labels.map(function (label) { return vv.fetchRecord(r.files[label]); }))
+        .then(function (records) {
+          status.remove();
+          var loaded = {};
+          labels.forEach(function (label, i) { loaded[label] = records[i]; });
+          var grid = el("div", "detail-grid");
+          box.appendChild(grid);
+          return m.kind === "curve" ? curveDetail(grid, m, loaded) : scalarDetail(grid, m, loaded);
+        })
+        .catch(function (err) {
+          status.textContent = "";
+          box.appendChild(el("p", "error", "Could not show this case: " + err.message));
+        });
+    }
+
+    $("app").hidden = false;
+    vv.explorer({
+      mount: $("app"),
+      records: idx.benchmarks,
+      noun: "cases",
+      caption: "yani against each reference, per benchmark case",
+      filters: [
+        { key: "model", label: "Benchmark", format: function (v) { return M[v] ? M[v].label : v; } },
+        { key: "library", label: "Data" },
+        { key: "group", label: "Foil / spectrum / system" }
+      ],
+      toggles: toggles,
+      columns: columns,
+      sort: hasPrevious ? { key: "moved", dir: -1 } : { key: "d-measurement", dir: -1 },
+      summary: summary,
+      detail: detail
+    });
+  }
+
+  vv.loadIndex("index.json", $("load-error"),
+               "To preview locally, run python -m yani_verify.site and serve the site folder (python -m http.server -d site).")
+    .then(boot, function () { /* the error box says what went wrong */ });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+ "schema": 1,
+ "library": "jeff-4.0",
+ "code": "yani",
+ "item": "FNG-CuCrZr/Cu-65(n,2n)Cu-64",
+ "code_identity": {
+  "name": "yani",
+  "version": "0.21.0",
+  "commit": null,
+  "dirty": null,
+  "binary_sha": null,
+  "backend": null,
+  "build_id": "0.21.0+unknown"
+ },
+ "settings": {
+  "combination": "jeff-4.0"
+ },
+ "settings_hash": "e1e23ccb2ddc0ba7",
+ "run": {
+  "date": null,
+  "host": null,
+  "elapsed_seconds": null
+ },
+ "results": {
+  "barns": 0.8597347713545477,
+  "data_releases": {
+   "jeff-4.0": {
+    "format_version": 2,
+    "manifest_sha256": "9375667a52f762b11fd91b285b0891750a569411bfcfae7bde45790eb521b183",
+    "offline": false,
+    "release": "2026-10-12.1"
+   }
+  }
+ }
+}

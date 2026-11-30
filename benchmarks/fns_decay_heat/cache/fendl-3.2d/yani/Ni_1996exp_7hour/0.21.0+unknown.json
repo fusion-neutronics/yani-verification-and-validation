@@ -1,0 +1,70 @@
+{
+ "schema": 1,
+ "library": "fendl-3.2d",
+ "code": "yani",
+ "item": "Ni/1996exp_7hour",
+ "code_identity": {
+  "name": "yani",
+  "version": "0.21.0",
+  "commit": null,
+  "dirty": null,
+  "binary_sha": null,
+  "backend": null,
+  "build_id": "0.21.0+unknown"
+ },
+ "settings": {
+  "combination": "fendl-3.2d"
+ },
+ "settings_hash": "909c3417ff386e8a",
+ "run": {
+  "date": null,
+  "host": null,
+  "elapsed_seconds": 0.42548203468322754
+ },
+ "results": {
+  "time_unit": "days",
+  "times": [
+   0.6,
+   1.31,
+   2.89,
+   6.86,
+   12.85,
+   23.85,
+   49.7,
+   99.89,
+   200.11,
+   402.94
+  ],
+  "heat_uW_per_g": [
+   0.09694772007379679,
+   0.07296777304688681,
+   0.0411172571981449,
+   0.016227081355581895,
+   0.011347540236820329,
+   0.010023974442352321,
+   0.007953755193923098,
+   0.0051446787607622516,
+   0.002313954082822572,
+   0.0007040489786620623
+  ],
+  "leaders": [
+   "Ni57",
+   "Co58",
+   "Co57"
+  ],
+  "data_releases": {
+   "endf-b8.1": {
+    "format_version": 2,
+    "manifest_sha256": "db76d01b1620f8ee62a18111e732cee5d9d0409e4f162c401216a983192f56bc",
+    "offline": false,
+    "release": "2026-10-12.1"
+   },
+   "fendl-3.2d": {
+    "format_version": 2,
+    "manifest_sha256": "c6f20bd9335d824deb8d0e0724a5184503f61bf5a1a726e948eaef7fa3beb1b5",
+    "offline": false,
+    "release": "2026-10-12.1"
+   }
+  }
+ }
+}

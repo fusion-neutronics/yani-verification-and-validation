@@ -1,0 +1,70 @@
+{
+ "schema": 1,
+ "library": "tendl-2017",
+ "code": "yani",
+ "item": "W/1996exp_7hour",
+ "code_identity": {
+  "name": "yani",
+  "version": "0.21.0",
+  "commit": null,
+  "dirty": null,
+  "binary_sha": null,
+  "backend": null,
+  "build_id": "0.21.0+unknown"
+ },
+ "settings": {
+  "combination": "tendl-2017"
+ },
+ "settings_hash": "92fa882421d99811",
+ "run": {
+  "date": null,
+  "host": null,
+  "elapsed_seconds": 1.9202320575714111
+ },
+ "results": {
+  "time_unit": "days",
+  "times": [
+   0.61,
+   1.33,
+   2.91,
+   6.88,
+   12.87,
+   23.87,
+   49.71,
+   99.9,
+   200.12,
+   402.95
+  ],
+  "heat_uW_per_g": [
+   0.003116630636941951,
+   0.002036034956143143,
+   0.001512985593541386,
+   0.0013148375371609955,
+   0.0012115526907024912,
+   0.001084646926169132,
+   0.0008680143256271325,
+   0.0005719448395183597,
+   0.0002538614280125896,
+   5.370305292304398e-05
+  ],
+  "leaders": [
+   "W185",
+   "W181",
+   "Ta184"
+  ],
+  "data_releases": {
+   "endf-b8.1": {
+    "format_version": 2,
+    "manifest_sha256": "db76d01b1620f8ee62a18111e732cee5d9d0409e4f162c401216a983192f56bc",
+    "offline": false,
+    "release": "2026-10-12.1"
+   },
+   "tendl-2017": {
+    "format_version": 2,
+    "manifest_sha256": "456b432e0c4880aa286c53f5a243b3197d519daf67dda75902beae04b54e2acf",
+    "offline": false,
+    "release": "2026-10-12.1"
+   }
+  }
+ }
+}

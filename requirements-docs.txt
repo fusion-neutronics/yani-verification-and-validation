@@ -1,0 +1,17 @@
+# What building the site needs. Kept out of docs/, because a requirements file
+# is not a page.
+#
+# Building the site needs neither yani nor any nuclear data: tools/build_site.py
+# reads the JSON the sweeps already wrote, and yani_verify.site reads the
+# published records, so CI can make the pages from the repository alone.
+
+# What build_site.py needs to turn the result JSON into figures and tables.
+matplotlib
+numpy
+
+# The prose pages, from Markdown.
+markdown
+
+# The shared site styles and helpers (vv.site) and the published runs. The same
+# pin as requirements.txt.
+vv @ git+https://github.com/fusion-neutronics/yamc-verification-and-validation@2d7faf2e2ee0bea785d9615bcf3408f0adbf2d43#subdirectory=packages/vv

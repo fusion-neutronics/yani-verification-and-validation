@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "library": "tendl-2017+ukdd-2012",
+  "code": "yani",
+  "item": "U235_thermal/Dickens_pulse",
+  "code_identity": {
+    "name": "yani",
+    "version": "0.37.0",
+    "commit": "1fc430aaceeb6c16c8bad9f48ef4d9e5737bc83e",
+    "dirty": false,
+    "binary_sha": null,
+    "backend": null,
+    "build_id": "0.37.0+g1fc430aaceeb"
+  },
+  "settings": {
+    "combination": "tendl-2017+ukdd-2012"
+  },
+  "settings_hash": "e11a0d4773062b6b",
+  "run": {
+    "date": "2026-11-29T14:27:00+00:00",
+    "host": null,
+    "elapsed_seconds": 12.477942482000799
+  },
+  "results": {
+    "times_s": [
+      2.7,
+      3.7,
+      4.7,
+      6.2,
+      8.7,
+      12.7,
+      17.7,
+      22.7,
+      30.2,
+      40.2,
+      44.7,
+      53.7,
+      68.7,
+      83.0,
+      90.0,
+      100.0,
+      110.0,
+      140.0,
+      190.0,
+      260.0,
+      350.0,
+      500.0,
+      700.0,
+      1000.0,
+      1400.0,
+      1800.0,
+      2250.0,
+      2750.0,
+      3500.0,
+      5000.0,
+      8000.0,
+      12000.0
+    ],
+    "total_MeV_per_fission_s": [
+      1.1300254204133795,
+      1.226395249805325,
+      1.2842252316005573,
+      1.3317605966278319,
+      1.3595068597146045,
+      1.355078228185645,
+      1.3316091607159393,
+      1.3102918651660047,
+      1.2898975222231834,
+      1.2778077690551715,
+      1.2746631092274763,
+      1.2682883165909358,
+      1.2516781061420985,
+      1.228337647523016,
+      1.2151277594184362,
+      1.1951771501221722,
+      1.174724303210401,
+      1.1156649348239656,
+      1.0364917172343555,
+      0.9661439569410751,
+      0.9209586763535864,
+      0.8975744356417339,
+      0.8972903184390668,
+      0.9060641873593992,
+      0.9109923930883665,
+      0.9033116288275245,
+      0.883332735644027,
+      0.8543829964605694,
+      0.8090322972694511,
+      0.7325941821781172,
+      0.6346071248697012,
+      0.5534571201567248
+    ],
+    "f_MeV_per_fission_s": [
+      0.4185279334864368,
+      0.3314581756230608,
+      0.27323941097884197,
+      0.21480009623029547,
+      0.156265156289035,
+      0.10669907308548386,
+      0.07523215597265194,
+      0.057722108597621356,
+      0.042711838484211374,
+      0.031786262911820184,
+      0.02851595322656546,
+      0.023618031966311653,
+      0.018219477527541463,
+      0.014799248765337544,
+      0.013501419549093736,
+      0.011951771501221722,
+      0.010679311847367283,
+      0.007969035248742611,
+      0.005455219564391344,
+      0.003715938295927212,
+      0.0026313105038673896,
+      0.0017951488712834678,
+      0.0012818433120558098,
+      0.0009060641873593992,
+      0.0006507088522059761,
+      0.0005018397937930692,
+      0.0003925923269529009,
+      0.0003106847259856616,
+      0.0002311520849341289,
+      0.00014651883643562345,
+      7.932589060871265e-05,
+      4.612142667972706e-05
+    ],
+    "fissions": 2.8313115854171126e+17,
+    "data_releases": {
+      "endf-b8.1": {
+        "release": "2026-11-13",
+        "manifest_sha256": "e04637b8bc40be5384239b89ffb832e82e556c71dfd5b298199af03352e3d299",
+        "format_version": 2,
+        "offline": false,
+        "converters": [
+          "yani-python 0.27.0 (core 4c80343ae30d57e33b2b1c8bb99f53338ac36f4e)"
+        ],
+        "locally_processed": false,
+        "library": "",
+        "citations": [
+          {
+            "reference": "G.P.A. Nobre, R. Capote, M.T. Pigni et al., \"ENDF/B-VIII.1: Updated Nuclear Reaction Data Library for Science and Applications\", Nuclear Data Sheets 210 (2026) 1-224",
+            "doi": "10.1016/j.nds.2026.04.001"
+          },
+          {
+            "reference": "ENDF/B-VIII.1, Brookhaven National Laboratory (2024), the library itself",
+            "doi": "10.11578/endf/2571019"
+          }
+        ],
+        "terms": "Publicly available from the National Nuclear Data Center; the US Government disclaimer applies."
+      },
+      "tendl-2017": {
+        "release": "2026-11-15",
+        "manifest_sha256": "2950bd422fcc0dccd66f5af32b992cd8b91166847d82c58ca2bd20497894e2c1",
+        "format_version": 2,
+        "offline": false,
+        "converters": [
+          "yani-python 0.27.0 (core 4c80343ae30d57e33b2b1c8bb99f53338ac36f4e)"
+        ],
+        "locally_processed": false,
+        "library": "",
+        "citations": [
+          {
+            "reference": "A.J. Koning, D. Rochman, \"Modern Nuclear Data Evaluation with the TALYS Code System\", Nuclear Data Sheets 113 (2012) 2841-2934",
+            "doi": "10.1016/j.nds.2012.11.002"
+          },
+          {
+            "reference": "A.J. Koning, D. Rochman, J.-Ch. Sublet, N. Dzysiuk, M. Fleming, S. van der Marck, \"TENDL: Complete Nuclear Data Library for Innovative Nuclear Science and Technology\", Nuclear Data Sheets 155 (2019) 1-55",
+            "doi": "10.1016/j.nds.2019.01.002"
+          }
+        ],
+        "terms": "Publicly available from the TENDL project."
+      },
+      "ukdd-2012": {
+        "release": "2026-11-28",
+        "manifest_sha256": "77c55c05d1afc52307ed66ec3ddb7bc48b8d85c0dfbfedf268f2dc3d17a70bee",
+        "format_version": 2,
+        "offline": false,
+        "converters": [
+          "yani-python 0.0.0.dev0 (core 5d64f58f794cc3a192cc02381fdf76098b79b3f7)"
+        ],
+        "locally_processed": false,
+        "library": "",
+        "citations": [
+          {
+            "reference": "decay_2012 data processed for FISPACT-II by UKAEA, from https://git.oecd-nea.org/fispact/nuclear_data, licensed under CC BY 4.0",
+            "doi": ""
+          }
+        ],
+        "terms": "Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/, to the extent of the rights held by UKAEA and the other rights holders, who gave the OECD Nuclear Energy Agency permission to redistribute it in original and processed form. Upstream terms stricter than CC BY 4.0 take precedence for the parts they cover; the ENDF/B parts carry the US Government disclaimer. The data is provided as is, without warranty of any kind. Nothing in the licence waives the privileges and immunities of the OECD as an international organisation."
+      }
+    }
+  }
+}

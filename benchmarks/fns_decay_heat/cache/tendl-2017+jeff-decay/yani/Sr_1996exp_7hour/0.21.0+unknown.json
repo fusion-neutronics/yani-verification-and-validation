@@ -1,0 +1,70 @@
+{
+ "schema": 1,
+ "library": "tendl-2017+jeff-decay",
+ "code": "yani",
+ "item": "Sr/1996exp_7hour",
+ "code_identity": {
+  "name": "yani",
+  "version": "0.21.0",
+  "commit": null,
+  "dirty": null,
+  "binary_sha": null,
+  "backend": null,
+  "build_id": "0.21.0+unknown"
+ },
+ "settings": {
+  "combination": "tendl-2017+jeff-decay"
+ },
+ "settings_hash": "a7c03c8f09fd91e2",
+ "run": {
+  "date": null,
+  "host": null,
+  "elapsed_seconds": 2.6273231506347656
+ },
+ "results": {
+  "time_unit": "days",
+  "times": [
+   0.67,
+   1.73,
+   3.88,
+   6.75,
+   12.19,
+   24.2,
+   49.95,
+   100.08,
+   197.95,
+   402.15
+  ],
+  "heat_uW_per_g": [
+   0.01202068928195757,
+   0.002483377173095915,
+   0.0016204844446181558,
+   0.0012604710963985436,
+   0.0010823526555505186,
+   0.0009059274568630202,
+   0.0006463235432119759,
+   0.00035967638295982397,
+   0.00012470639927095566,
+   1.4615454390042474e-05
+  ],
+  "leaders": [
+   "Sr87_m1",
+   "Sr85",
+   "Sr83"
+  ],
+  "data_releases": {
+   "jeff-4.0": {
+    "format_version": 2,
+    "manifest_sha256": "9375667a52f762b11fd91b285b0891750a569411bfcfae7bde45790eb521b183",
+    "offline": false,
+    "release": "2026-10-12.1"
+   },
+   "tendl-2017": {
+    "format_version": 2,
+    "manifest_sha256": "456b432e0c4880aa286c53f5a243b3197d519daf67dda75902beae04b54e2acf",
+    "offline": false,
+    "release": "2026-10-12.1"
+   }
+  }
+ }
+}

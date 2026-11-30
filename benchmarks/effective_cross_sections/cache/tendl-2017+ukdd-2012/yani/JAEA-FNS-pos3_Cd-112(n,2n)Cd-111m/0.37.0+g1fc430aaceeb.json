@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "library": "tendl-2017+ukdd-2012",
+  "code": "yani",
+  "item": "JAEA-FNS-pos3/Cd-112(n,2n)Cd-111m",
+  "code_identity": {
+    "name": "yani",
+    "version": "0.37.0",
+    "commit": "1fc430aaceeb6c16c8bad9f48ef4d9e5737bc83e",
+    "dirty": false,
+    "binary_sha": null,
+    "backend": null,
+    "build_id": "0.37.0+g1fc430aaceeb"
+  },
+  "settings": {
+    "combination": "tendl-2017+ukdd-2012"
+  },
+  "settings_hash": "e11a0d4773062b6b",
+  "run": {
+    "date": "2026-11-29T14:20:35+00:00",
+    "host": null,
+    "elapsed_seconds": 1.600701488001505
+  },
+  "results": {
+    "barns": 0.5582007344012624,
+    "data_releases": {
+      "endf-b8.1": {
+        "release": "2026-11-13",
+        "manifest_sha256": "e04637b8bc40be5384239b89ffb832e82e556c71dfd5b298199af03352e3d299",
+        "format_version": 2,
+        "offline": false,
+        "converters": [
+          "yani-python 0.27.0 (core 4c80343ae30d57e33b2b1c8bb99f53338ac36f4e)"
+        ],
+        "locally_processed": false,
+        "library": "",
+        "citations": [
+          {
+            "reference": "G.P.A. Nobre, R. Capote, M.T. Pigni et al., \"ENDF/B-VIII.1: Updated Nuclear Reaction Data Library for Science and Applications\", Nuclear Data Sheets 210 (2026) 1-224",
+            "doi": "10.1016/j.nds.2026.04.001"
+          },
+          {
+            "reference": "ENDF/B-VIII.1, Brookhaven National Laboratory (2024), the library itself",
+            "doi": "10.11578/endf/2571019"
+          }
+        ],
+        "terms": "Publicly available from the National Nuclear Data Center; the US Government disclaimer applies."
+      },
+      "tendl-2017": {
+        "release": "2026-11-15",
+        "manifest_sha256": "2950bd422fcc0dccd66f5af32b992cd8b91166847d82c58ca2bd20497894e2c1",
+        "format_version": 2,
+        "offline": false,
+        "converters": [
+          "yani-python 0.27.0 (core 4c80343ae30d57e33b2b1c8bb99f53338ac36f4e)"
+        ],
+        "locally_processed": false,
+        "library": "",
+        "citations": [
+          {
+            "reference": "A.J. Koning, D. Rochman, \"Modern Nuclear Data Evaluation with the TALYS Code System\", Nuclear Data Sheets 113 (2012) 2841-2934",
+            "doi": "10.1016/j.nds.2012.11.002"
+          },
+          {
+            "reference": "A.J. Koning, D. Rochman, J.-Ch. Sublet, N. Dzysiuk, M. Fleming, S. van der Marck, \"TENDL: Complete Nuclear Data Library for Innovative Nuclear Science and Technology\", Nuclear Data Sheets 155 (2019) 1-55",
+            "doi": "10.1016/j.nds.2019.01.002"
+          }
+        ],
+        "terms": "Publicly available from the TENDL project."
+      },
+      "ukdd-2012": {
+        "release": "2026-11-28",
+        "manifest_sha256": "77c55c05d1afc52307ed66ec3ddb7bc48b8d85c0dfbfedf268f2dc3d17a70bee",
+        "format_version": 2,
+        "offline": false,
+        "converters": [
+          "yani-python 0.0.0.dev0 (core 5d64f58f794cc3a192cc02381fdf76098b79b3f7)"
+        ],
+        "locally_processed": false,
+        "library": "",
+        "citations": [
+          {
+            "reference": "decay_2012 data processed for FISPACT-II by UKAEA, from https://git.oecd-nea.org/fispact/nuclear_data, licensed under CC BY 4.0",
+            "doi": ""
+          }
+        ],
+        "terms": "Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/, to the extent of the rights held by UKAEA and the other rights holders, who gave the OECD Nuclear Energy Agency permission to redistribute it in original and processed form. Upstream terms stricter than CC BY 4.0 take precedence for the parts they cover; the ENDF/B parts carry the US Government disclaimer. The data is provided as is, without warranty of any kind. Nothing in the licence waives the privileges and immunities of the OECD as an international organisation."
+      }
+    }
+  }
+}

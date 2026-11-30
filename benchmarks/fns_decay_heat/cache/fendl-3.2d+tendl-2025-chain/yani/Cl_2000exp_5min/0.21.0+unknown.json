@@ -1,0 +1,98 @@
+{
+ "schema": 1,
+ "library": "fendl-3.2d+tendl-2025-chain",
+ "code": "yani",
+ "item": "Cl/2000exp_5min",
+ "code_identity": {
+  "name": "yani",
+  "version": "0.21.0",
+  "commit": null,
+  "dirty": null,
+  "binary_sha": null,
+  "backend": null,
+  "build_id": "0.21.0+unknown"
+ },
+ "settings": {
+  "combination": "fendl-3.2d+tendl-2025-chain"
+ },
+ "settings_hash": "1ff3bbcb65544556",
+ "run": {
+  "date": null,
+  "host": null,
+  "elapsed_seconds": 2.90344500541687
+ },
+ "results": {
+  "time_unit": "minutes",
+  "times": [
+   0.583,
+   0.85,
+   1.1,
+   1.35,
+   1.6,
+   2.05,
+   2.65,
+   3.25,
+   4.133,
+   5.183,
+   6.283,
+   7.917,
+   10.017,
+   12.133,
+   15.25,
+   19.35,
+   23.467,
+   27.567,
+   34.65,
+   44.717,
+   54.833
+  ],
+  "heat_uW_per_g": [
+   0.2704565271345216,
+   0.2297133208908136,
+   0.21032969416614183,
+   0.19873882968712162,
+   0.19062893566921527,
+   0.17952156855446424,
+   0.16720215294343382,
+   0.15611924354519457,
+   0.14139159751764463,
+   0.1259834140412126,
+   0.11197095316989776,
+   0.09454648272256326,
+   0.07694384127370602,
+   0.06339564190608293,
+   0.048958931177061786,
+   0.03661636758086388,
+   0.028837045436559565,
+   0.023766808961501875,
+   0.018351521307985466,
+   0.01393245553889902,
+   0.011051760685863185
+  ],
+  "leaders": [
+   "S37",
+   "Cl34_m1",
+   "Cl34"
+  ],
+  "data_releases": {
+   "endf-b8.1": {
+    "format_version": 2,
+    "manifest_sha256": "db76d01b1620f8ee62a18111e732cee5d9d0409e4f162c401216a983192f56bc",
+    "offline": false,
+    "release": "2026-10-12.1"
+   },
+   "fendl-3.2d": {
+    "format_version": 2,
+    "manifest_sha256": "c6f20bd9335d824deb8d0e0724a5184503f61bf5a1a726e948eaef7fa3beb1b5",
+    "offline": false,
+    "release": "2026-10-12.1"
+   },
+   "tendl-2025": {
+    "format_version": 2,
+    "manifest_sha256": "4805d7f7d33dbcbe341235fe83b978654954d857b6bc981000427e5daf088cb7",
+    "offline": false,
+    "release": "2026-10-12.1"
+   }
+  }
+ }
+}

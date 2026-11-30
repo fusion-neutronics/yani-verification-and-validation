@@ -1,0 +1,27 @@
+# Everything the benchmarks need, all from PyPI.
+#
+# There is no NJOY here and no ENDF processing step. Every library these
+# benchmarks are run with -- tendl-2017, tendl-2025, endf-b8.1, jeff-4.0,
+# fendl-3.2d -- is a keyword yani resolves to already-converted data and caches
+# in yani.cache_dir() (~/.cache/yamc on Linux) on first use. Converting from
+# ENDF yourself is supported and does need NJOY, but nothing on this site takes
+# that path, so reproducing a page needs no external binary.
+#
+# 0.37.0 is the floor: it is the first release with the ukdd-2012 keyword,
+# UKAEA's decay_2012 decay data, which the comparison line with FISPACT-II
+# reads. The code here also sets neutron_cross_section_data, which replaced
+# cross_section_data (removed with no alias), and relies on the release layout
+# and yani.cache_dir() that 0.21.0 introduced. A floor rather than an exact
+# pin: what a comparison runs is named exactly instead (`vv run --codes
+# yani==<version>` or `yani@<commit>`), each in its own environment.
+yani>=0.37.0
+
+# The C/E figures. Brings numpy, which all the scoring arithmetic uses, so numpy
+# is not listed separately.
+matplotlib
+
+# The shared verification and validation package: records, `vv plan`,
+# `vv run`, `vv compare`, `vv publish` and the release check, the same ones
+# the yamc verification and validation repository uses. Pinned to a commit so
+# a change there reaches this repository only when the pin is moved here.
+vv @ git+https://github.com/fusion-neutronics/yamc-verification-and-validation@2d7faf2e2ee0bea785d9615bcf3408f0adbf2d43#subdirectory=packages/vv

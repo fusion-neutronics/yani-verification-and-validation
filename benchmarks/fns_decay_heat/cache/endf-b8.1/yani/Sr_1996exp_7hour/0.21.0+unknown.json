@@ -1,0 +1,64 @@
+{
+ "schema": 1,
+ "library": "endf-b8.1",
+ "code": "yani",
+ "item": "Sr/1996exp_7hour",
+ "code_identity": {
+  "name": "yani",
+  "version": "0.21.0",
+  "commit": null,
+  "dirty": null,
+  "binary_sha": null,
+  "backend": null,
+  "build_id": "0.21.0+unknown"
+ },
+ "settings": {
+  "combination": "endf-b8.1"
+ },
+ "settings_hash": "7ff8f27d42534481",
+ "run": {
+  "date": null,
+  "host": null,
+  "elapsed_seconds": 4.467484712600708
+ },
+ "results": {
+  "time_unit": "days",
+  "times": [
+   0.67,
+   1.73,
+   3.88,
+   6.75,
+   12.19,
+   24.2,
+   49.95,
+   100.08,
+   197.95,
+   402.15
+  ],
+  "heat_uW_per_g": [
+   0.003240163686140324,
+   0.00240807795826325,
+   0.0016224527589195985,
+   0.001284094586895734,
+   0.0011107338729793507,
+   0.0009316199814501841,
+   0.0006664121995226081,
+   0.00037199954014960975,
+   0.0001292989018831879,
+   1.5146876302415448e-05
+  ],
+  "leaders": [
+   "Sr85",
+   "Sr83",
+   "Rb86"
+  ],
+  "data_releases": {
+   "endf-b8.1": {
+    "format_version": 2,
+    "manifest_sha256": "db76d01b1620f8ee62a18111e732cee5d9d0409e4f162c401216a983192f56bc",
+    "offline": false,
+    "release": "2026-10-12.1"
+   }
+  }
+ }
+}

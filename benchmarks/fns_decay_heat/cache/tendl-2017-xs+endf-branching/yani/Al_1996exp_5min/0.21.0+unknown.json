@@ -1,0 +1,90 @@
+{
+ "schema": 1,
+ "library": "tendl-2017-xs+endf-branching",
+ "code": "yani",
+ "item": "Al/1996exp_5min",
+ "code_identity": {
+  "name": "yani",
+  "version": "0.21.0",
+  "commit": null,
+  "dirty": null,
+  "binary_sha": null,
+  "backend": null,
+  "build_id": "0.21.0+unknown"
+ },
+ "settings": {
+  "combination": "tendl-2017-xs+endf-branching"
+ },
+ "settings_hash": "48c06fc6bcd74393",
+ "run": {
+  "date": null,
+  "host": null,
+  "elapsed_seconds": 2.938878297805786
+ },
+ "results": {
+  "time_unit": "minutes",
+  "times": [
+   1.35,
+   1.6,
+   1.87,
+   2.32,
+   2.93,
+   3.55,
+   4.42,
+   5.53,
+   6.65,
+   8.28,
+   10.4,
+   12.52,
+   14.63,
+   17.72,
+   21.78,
+   25.9,
+   30.02,
+   37.1,
+   47.17,
+   57.3
+  ],
+  "heat_uW_per_g": [
+   1.1663792708363112,
+   1.1445737112775183,
+   1.121635483583547,
+   1.0847281563789097,
+   1.037165501010145,
+   0.9915102803938877,
+   0.9316025859089055,
+   0.861486026646993,
+   0.7970917615088248,
+   0.7132894332814869,
+   0.6192636813237635,
+   0.5393869433668164,
+   0.47161430309380564,
+   0.3897364818722844,
+   0.306965918561583,
+   0.24473312401786365,
+   0.1986829381020561,
+   0.145683625307724,
+   0.10477358629848312,
+   0.08486383273913785
+  ],
+  "leaders": [
+   "Mg27",
+   "Na24",
+   "Al28"
+  ],
+  "data_releases": {
+   "endf-b8.1": {
+    "format_version": 2,
+    "manifest_sha256": "db76d01b1620f8ee62a18111e732cee5d9d0409e4f162c401216a983192f56bc",
+    "offline": false,
+    "release": "2026-10-12.1"
+   },
+   "tendl-2017": {
+    "format_version": 2,
+    "manifest_sha256": "456b432e0c4880aa286c53f5a243b3197d519daf67dda75902beae04b54e2acf",
+    "offline": false,
+    "release": "2026-10-12.1"
+   }
+  }
+ }
+}

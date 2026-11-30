@@ -1,0 +1,90 @@
+{
+ "schema": 1,
+ "library": "tendl-2017+jeff-decay",
+ "code": "yani",
+ "item": "Cu/1996exp_5min",
+ "code_identity": {
+  "name": "yani",
+  "version": "0.21.0",
+  "commit": null,
+  "dirty": null,
+  "binary_sha": null,
+  "backend": null,
+  "build_id": "0.21.0+unknown"
+ },
+ "settings": {
+  "combination": "tendl-2017+jeff-decay"
+ },
+ "settings_hash": "a7c03c8f09fd91e2",
+ "run": {
+  "date": null,
+  "host": null,
+  "elapsed_seconds": 2.0501253604888916
+ },
+ "results": {
+  "time_unit": "minutes",
+  "times": [
+   1.1,
+   1.37,
+   1.63,
+   2.08,
+   2.7,
+   3.32,
+   4.2,
+   5.27,
+   6.37,
+   8.0,
+   10.12,
+   12.23,
+   14.35,
+   17.47,
+   21.53,
+   25.65,
+   29.77,
+   36.9,
+   46.97,
+   57.1
+  ],
+  "heat_uW_per_g": [
+   3.78296588570498,
+   3.706590593915431,
+   3.6349206497911264,
+   3.514969880492455,
+   3.357569767261177,
+   3.20848879370283,
+   3.0097686828209937,
+   2.786355507206949,
+   2.575210894290152,
+   2.292744150207284,
+   1.972441576778716,
+   1.6987865579743409,
+   1.462450273533067,
+   1.173543321533351,
+   0.8818662113960217,
+   0.6604684837817116,
+   0.4952049212650596,
+   0.3019413261152486,
+   0.15200382898061562,
+   0.07820328156954517
+  ],
+  "leaders": [
+   "Cu62",
+   "Co62_m1",
+   "Co62"
+  ],
+  "data_releases": {
+   "jeff-4.0": {
+    "format_version": 2,
+    "manifest_sha256": "9375667a52f762b11fd91b285b0891750a569411bfcfae7bde45790eb521b183",
+    "offline": false,
+    "release": "2026-10-12.1"
+   },
+   "tendl-2017": {
+    "format_version": 2,
+    "manifest_sha256": "456b432e0c4880aa286c53f5a243b3197d519daf67dda75902beae04b54e2acf",
+    "offline": false,
+    "release": "2026-10-12.1"
+   }
+  }
+ }
+}

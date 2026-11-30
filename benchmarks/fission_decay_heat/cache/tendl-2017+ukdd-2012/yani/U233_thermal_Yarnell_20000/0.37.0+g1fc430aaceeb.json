@@ -1,0 +1,226 @@
+{
+  "schema": 1,
+  "library": "tendl-2017+ukdd-2012",
+  "code": "yani",
+  "item": "U233_thermal/Yarnell_20000",
+  "code_identity": {
+    "name": "yani",
+    "version": "0.37.0",
+    "commit": "1fc430aaceeb6c16c8bad9f48ef4d9e5737bc83e",
+    "dirty": false,
+    "binary_sha": null,
+    "backend": null,
+    "build_id": "0.37.0+g1fc430aaceeb"
+  },
+  "settings": {
+    "combination": "tendl-2017+ukdd-2012"
+  },
+  "settings_hash": "e11a0d4773062b6b",
+  "run": {
+    "date": "2026-11-29T14:28:40+00:00",
+    "host": null,
+    "elapsed_seconds": 10.230451127994456
+  },
+  "results": {
+    "times_s": [
+      20.0,
+      25.0,
+      30.0,
+      35.0,
+      40.0,
+      45.0,
+      50.0,
+      60.0,
+      70.0,
+      80.0,
+      90.0,
+      100.0,
+      150.0,
+      200.0,
+      300.0,
+      400.0,
+      500.0,
+      600.0,
+      700.0,
+      800.0,
+      900.0,
+      1000.0,
+      1500.0,
+      2000.0,
+      3000.0,
+      4000.0,
+      5000.0,
+      6000.0,
+      7000.0,
+      8000.0,
+      9000.0,
+      10000.0,
+      15000.0,
+      20000.0,
+      25000.0,
+      30000.0,
+      40000.0,
+      50000.0,
+      60000.0,
+      70000.0,
+      80000.0,
+      90000.0,
+      100000.0
+    ],
+    "total_MeV_per_fission_s": [
+      5.804653684864023,
+      5.588585555940254,
+      5.410054971238074,
+      5.25768065368951,
+      5.124592162278073,
+      5.006371700924213,
+      4.900025409265189,
+      4.715019776266577,
+      4.558230032043933,
+      4.422762841938696,
+      4.304021274906165,
+      4.198739465016911,
+      3.806250710521959,
+      3.5428605150737464,
+      3.190871511665674,
+      2.9493732399755523,
+      2.7635177519370044,
+      2.611511229291329,
+      2.4826075188476477,
+      2.3706433192321392,
+      2.271699377245623,
+      2.1831058075607417,
+      1.8431196980189142,
+      1.606576195642338,
+      1.2911185720523088,
+      1.0873200230156375,
+      0.9430473127289888,
+      0.8344127925578565,
+      0.748944346709593,
+      0.6795117293364753,
+      0.6217398147428134,
+      0.5727828168014242,
+      0.408147672274841,
+      0.3137764141748288,
+      0.2524312664364839,
+      0.2091676985397831,
+      0.15202209919541698,
+      0.11629208789171151,
+      0.09232625255486462,
+      0.07548128349171146,
+      0.06319002832023501,
+      0.05392817155533028,
+      0.04675149224201217
+    ],
+    "f_MeV_per_fission_s": [
+      0.0002902326842432012,
+      0.0002794292777970127,
+      0.0002705027485619037,
+      0.00026288403268447553,
+      0.00025622960811390365,
+      0.0002503185850462106,
+      0.00024500127046325944,
+      0.00023575098881332886,
+      0.00022791150160219662,
+      0.0002211381420969348,
+      0.00021520106374530826,
+      0.00020993697325084553,
+      0.00019031253552609796,
+      0.00017714302575368732,
+      0.0001595435755832837,
+      0.00014746866199877762,
+      0.00013817588759685022,
+      0.00013057556146456645,
+      0.0001241303759423824,
+      0.00011853216596160696,
+      0.00011358496886228116,
+      0.00010915529037803708,
+      9.215598490094571e-05,
+      8.03288097821169e-05,
+      6.455592860261544e-05,
+      5.436600115078188e-05,
+      4.715236563644944e-05,
+      4.172063962789283e-05,
+      3.7447217335479646e-05,
+      3.3975586466823766e-05,
+      3.108699073714067e-05,
+      2.863914084007121e-05,
+      2.040738361374205e-05,
+      1.568882070874144e-05,
+      1.2621563321824195e-05,
+      1.0458384926989155e-05,
+      7.60110495977085e-06,
+      5.814604394585576e-06,
+      4.616312627743231e-06,
+      3.774064174585573e-06,
+      3.1595014160117505e-06,
+      2.696408577766514e-06,
+      2.3375746121006085e-06
+    ],
+    "fissions": 2.6007817122171498e+17,
+    "data_releases": {
+      "endf-b8.1": {
+        "release": "2026-11-13",
+        "manifest_sha256": "e04637b8bc40be5384239b89ffb832e82e556c71dfd5b298199af03352e3d299",
+        "format_version": 2,
+        "offline": false,
+        "converters": [
+          "yani-python 0.27.0 (core 4c80343ae30d57e33b2b1c8bb99f53338ac36f4e)"
+        ],
+        "locally_processed": false,
+        "library": "",
+        "citations": [
+          {
+            "reference": "G.P.A. Nobre, R. Capote, M.T. Pigni et al., \"ENDF/B-VIII.1: Updated Nuclear Reaction Data Library for Science and Applications\", Nuclear Data Sheets 210 (2026) 1-224",
+            "doi": "10.1016/j.nds.2026.04.001"
+          },
+          {
+            "reference": "ENDF/B-VIII.1, Brookhaven National Laboratory (2024), the library itself",
+            "doi": "10.11578/endf/2571019"
+          }
+        ],
+        "terms": "Publicly available from the National Nuclear Data Center; the US Government disclaimer applies."
+      },
+      "tendl-2017": {
+        "release": "2026-11-15",
+        "manifest_sha256": "2950bd422fcc0dccd66f5af32b992cd8b91166847d82c58ca2bd20497894e2c1",
+        "format_version": 2,
+        "offline": false,
+        "converters": [
+          "yani-python 0.27.0 (core 4c80343ae30d57e33b2b1c8bb99f53338ac36f4e)"
+        ],
+        "locally_processed": false,
+        "library": "",
+        "citations": [
+          {
+            "reference": "A.J. Koning, D. Rochman, \"Modern Nuclear Data Evaluation with the TALYS Code System\", Nuclear Data Sheets 113 (2012) 2841-2934",
+            "doi": "10.1016/j.nds.2012.11.002"
+          },
+          {
+            "reference": "A.J. Koning, D. Rochman, J.-Ch. Sublet, N. Dzysiuk, M. Fleming, S. van der Marck, \"TENDL: Complete Nuclear Data Library for Innovative Nuclear Science and Technology\", Nuclear Data Sheets 155 (2019) 1-55",
+            "doi": "10.1016/j.nds.2019.01.002"
+          }
+        ],
+        "terms": "Publicly available from the TENDL project."
+      },
+      "ukdd-2012": {
+        "release": "2026-11-28",
+        "manifest_sha256": "77c55c05d1afc52307ed66ec3ddb7bc48b8d85c0dfbfedf268f2dc3d17a70bee",
+        "format_version": 2,
+        "offline": false,
+        "converters": [
+          "yani-python 0.0.0.dev0 (core 5d64f58f794cc3a192cc02381fdf76098b79b3f7)"
+        ],
+        "locally_processed": false,
+        "library": "",
+        "citations": [
+          {
+            "reference": "decay_2012 data processed for FISPACT-II by UKAEA, from https://git.oecd-nea.org/fispact/nuclear_data, licensed under CC BY 4.0",
+            "doi": ""
+          }
+        ],
+        "terms": "Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/, to the extent of the rights held by UKAEA and the other rights holders, who gave the OECD Nuclear Energy Agency permission to redistribute it in original and processed form. Upstream terms stricter than CC BY 4.0 take precedence for the parts they cover; the ENDF/B parts carry the US Government disclaimer. The data is provided as is, without warranty of any kind. Nothing in the licence waives the privileges and immunities of the OECD as an international organisation."
+      }
+    }
+  }
+}

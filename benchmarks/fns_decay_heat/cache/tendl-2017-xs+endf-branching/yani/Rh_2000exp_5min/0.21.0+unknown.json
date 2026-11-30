@@ -1,0 +1,88 @@
+{
+ "schema": 1,
+ "library": "tendl-2017-xs+endf-branching",
+ "code": "yani",
+ "item": "Rh/2000exp_5min",
+ "code_identity": {
+  "name": "yani",
+  "version": "0.21.0",
+  "commit": null,
+  "dirty": null,
+  "binary_sha": null,
+  "backend": null,
+  "build_id": "0.21.0+unknown"
+ },
+ "settings": {
+  "combination": "tendl-2017-xs+endf-branching"
+ },
+ "settings_hash": "48c06fc6bcd74393",
+ "run": {
+  "date": null,
+  "host": null,
+  "elapsed_seconds": 1.5665080547332764
+ },
+ "results": {
+  "time_unit": "minutes",
+  "times": [
+   0.6,
+   0.85,
+   1.117,
+   1.367,
+   1.633,
+   2.067,
+   2.683,
+   3.283,
+   4.15,
+   5.267,
+   6.367,
+   7.983,
+   10.1,
+   12.167,
+   15.283,
+   19.4,
+   23.5,
+   27.617,
+   34.75
+  ],
+  "heat_uW_per_g": [
+   0.42282770330290403,
+   0.3211846682182123,
+   0.24288850468071346,
+   0.1888441659535914,
+   0.14567343401471847,
+   0.09684063953585899,
+   0.05599425039565673,
+   0.034326318731558725,
+   0.018883457388320857,
+   0.011181291733213894,
+   0.008570524822563236,
+   0.0074027506238974194,
+   0.006990693635112304,
+   0.006789259007703755,
+   0.006532705276178529,
+   0.006213514071560588,
+   0.005911554174475348,
+   0.005623349266121634,
+   0.005157430189413248
+  ],
+  "leaders": [
+   "Rh104",
+   "Rh103_m1",
+   "Tc100"
+  ],
+  "data_releases": {
+   "endf-b8.1": {
+    "format_version": 2,
+    "manifest_sha256": "db76d01b1620f8ee62a18111e732cee5d9d0409e4f162c401216a983192f56bc",
+    "offline": false,
+    "release": "2026-10-12.1"
+   },
+   "tendl-2017": {
+    "format_version": 2,
+    "manifest_sha256": "456b432e0c4880aa286c53f5a243b3197d519daf67dda75902beae04b54e2acf",
+    "offline": false,
+    "release": "2026-10-12.1"
+   }
+  }
+ }
+}

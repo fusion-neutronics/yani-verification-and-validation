@@ -1,0 +1,103 @@
+name: Documentation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# One deploy at a time; queued rather than cancelled so a merge is never
+# published over by an older run.
+#
+# Pull requests get a group of their own, one per branch. GitHub allows only
+# one PENDING run per concurrency group, so a second queued run cancels the
+# first even with `cancel-in-progress: false`: that setting protects a run that
+# has already started, not one waiting behind it. With every pull request
+# sharing the `pages` group, opening several at once left all but the newest
+# cancelled, reporting no result rather than a failure, and a required check
+# that never reports leaves a pull request unmergeable.
+#
+# Observed with twelve open pull requests: ten had no Documentation result at
+# all, and re-running them only moved which ten.
+concurrency:
+  group: >-
+    ${{ github.event_name == 'pull_request'
+        && format('docs-pr-{0}', github.head_ref)
+        || 'pages' }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build the site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # A record replaced after it was published is read back from history.
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install what the site needs
+        run: |
+          python -m pip install --upgrade pip
+          # numpy, matplotlib, markdown and vv only: the benchmark pages come
+          # from the committed result JSON and the explorer from the published
+          # records, so neither yani nor any nuclear data is needed.
+          pip install -r requirements-docs.txt
+
+      - name: Generate the benchmark pages and figures
+        run: python tools/build_site.py
+
+      - name: Build the site
+        run: python -m yani_verify.site site
+
+      - name: The site must carry results
+        shell: bash
+        run: |
+          # A site with no published run builds and deploys exactly as happily
+          # as one with results, and shows an empty explorer. That is a broken
+          # publish, so it fails here. So does a missing prose page.
+          python - <<'EOF'
+          import json, pathlib, sys
+
+          from yani_verify.site import PAGES
+
+          site = pathlib.Path("site")
+          index = json.loads((site / "index.json").read_text())
+          missing = [page for _, _, page in PAGES if not (site / page).is_file()]
+          if missing:
+              print(f"::error::prose pages missing: {missing}")
+              sys.exit(1)
+          if not index["run"] or not index["benchmarks"]:
+              print("::error::no published run: run vv publish before the site can show results")
+              sys.exit(1)
+          print(f"run {index['run']['tag']}: {len(index['benchmarks'])} cases, {len(PAGES)} prose pages")
+          EOF
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: site
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

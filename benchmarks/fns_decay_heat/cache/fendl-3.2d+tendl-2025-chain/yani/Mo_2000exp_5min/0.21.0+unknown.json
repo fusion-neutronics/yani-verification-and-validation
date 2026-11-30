@@ -1,0 +1,96 @@
+{
+ "schema": 1,
+ "library": "fendl-3.2d+tendl-2025-chain",
+ "code": "yani",
+ "item": "Mo/2000exp_5min",
+ "code_identity": {
+  "name": "yani",
+  "version": "0.21.0",
+  "commit": null,
+  "dirty": null,
+  "binary_sha": null,
+  "backend": null,
+  "build_id": "0.21.0+unknown"
+ },
+ "settings": {
+  "combination": "fendl-3.2d+tendl-2025-chain"
+ },
+ "settings_hash": "1ff3bbcb65544556",
+ "run": {
+  "date": null,
+  "host": null,
+  "elapsed_seconds": 4.6761133670806885
+ },
+ "results": {
+  "time_unit": "minutes",
+  "times": [
+   0.85,
+   1.1,
+   1.35,
+   1.617,
+   2.05,
+   2.65,
+   3.25,
+   4.117,
+   5.217,
+   6.333,
+   7.95,
+   10.05,
+   12.15,
+   15.267,
+   19.367,
+   23.467,
+   27.583,
+   34.7,
+   44.8,
+   54.9
+  ],
+  "heat_uW_per_g": [
+   0.19336585923014207,
+   0.18610465942869056,
+   0.17969126394404564,
+   0.17363317042619703,
+   0.16522981054681662,
+   0.15580979739558307,
+   0.14824364240012064,
+   0.13948901111880277,
+   0.13067564208669002,
+   0.12325969073123669,
+   0.11404707591628731,
+   0.10366303783475501,
+   0.09446078365122226,
+   0.08245688637022658,
+   0.06911589378543245,
+   0.058052704741887805,
+   0.04882123606692012,
+   0.03635715122267819,
+   0.02420925447143338,
+   0.01640006234870863
+  ],
+  "leaders": [
+   "Mo91",
+   "Mo91_m1",
+   "Nb98_m1"
+  ],
+  "data_releases": {
+   "endf-b8.1": {
+    "format_version": 2,
+    "manifest_sha256": "db76d01b1620f8ee62a18111e732cee5d9d0409e4f162c401216a983192f56bc",
+    "offline": false,
+    "release": "2026-10-12.1"
+   },
+   "fendl-3.2d": {
+    "format_version": 2,
+    "manifest_sha256": "c6f20bd9335d824deb8d0e0724a5184503f61bf5a1a726e948eaef7fa3beb1b5",
+    "offline": false,
+    "release": "2026-10-12.1"
+   },
+   "tendl-2025": {
+    "format_version": 2,
+    "manifest_sha256": "4805d7f7d33dbcbe341235fe83b978654954d857b6bc981000427e5daf088cb7",
+    "offline": false,
+    "release": "2026-10-12.1"
+   }
+  }
+ }
+}
